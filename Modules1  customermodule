@@ -1,0 +1,31 @@
+def getDetails():
+    cid = int(input("Enter Customer ID: "))
+    name = input("Enter Customer Name: ")
+    phone = input("Enter Phone Number: ")
+    address = input("Enter Address: ")
+    purchase = float(input("Enter Purchase Amount: "))
+
+    return cid, name, phone, address, purchase
+
+
+def calculate(purchase):
+    if purchase >= 5000:
+        discount = purchase * 0.10
+    elif purchase >= 2000:
+        discount = purchase * 0.05
+    else:
+        discount = 0
+
+    net = purchase - discount
+    return discount, net
+
+
+def display(cid, name, phone, address, purchase, discount, net):
+    print("\n--- CUSTOMER DETAILS ---")
+    print("Customer ID:", cid)
+    print("Name:", name)
+    print("Phone:", phone)
+    print("Address:", address)
+    print("Purchase Amount:", purchase)
+    print("Discount:", discount)
+    print("Net Amount:", net)
